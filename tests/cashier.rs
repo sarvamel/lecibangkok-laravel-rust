@@ -396,3 +396,20 @@ async fn cash_movements_use_the_sale_and_refund_kinds(_app: Application) -> lara
 
     Ok(())
 }
+
+#[laravel::test(app = common::create)]
+async fn lists_the_orders_opened_on_a_shift(_app: Application) -> laravel::Result<()> {
+    let sale = common::sale("outlet-a").await;
+    let (item, _) = common::stocked("latte", 10_000).await;
+    let first = open(&sale).await;
+    let second = open(&sale).await;
+    cashier().add_line(first.id, AddLine::new(item, 1)).await?;
+    cashier().add_line(second.id, AddLine::new(item, 2)).await?;
+
+    let orders = cashier().orders_for_shift(sale.shift_id).await?;
+    let ids: Vec<i64> = orders.iter().map(|order| order.id).collect();
+
+    assert_eq!(ids, vec![first.id, second.id]);
+
+    Ok(())
+}

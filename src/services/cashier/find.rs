@@ -22,6 +22,18 @@ impl Cashier {
         Ok(Order::query().filter(Order::key.eq(key)).first().await?)
     }
 
+    /// Lists the orders opened on a shift in write order.
+    ///
+    /// This is the read a closing or reporting caller needs; it does not change
+    /// any order state.
+    pub async fn orders_for_shift(&self, shift_id: i64) -> LeciResult<Vec<Order>> {
+        Ok(Order::query()
+            .filter(Order::shift_id.eq(shift_id))
+            .order_by(Order::id)
+            .get()
+            .await?)
+    }
+
     /// Lists the lines of an order in write order.
     pub async fn order_lines(&self, order_id: i64) -> LeciResult<Vec<OrderLine>> {
         super::order_lines(order_id).await

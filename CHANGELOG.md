@@ -13,7 +13,8 @@ All notable changes to this project are documented here. The format follows
   discounts in `lecibangkok_order_discounts`, and events in `lecibangkok_order_events`.
 - `Cashier::open`, `add_line`, `apply_coupon`, `confirm`, `pay`, `fulfill`,
   `void`, `refund`, `totals`, and read helpers for orders, lines, payments,
-  refunds, discounts, events, and fulfillments.
+  refunds, discounts, events, and fulfillments, plus the per-shift order list
+  `orders_for_shift`.
 - Totals that allocate a coupon discount across lines and apply the outlet's
   service charge and tax per product.
 - Idempotent payments and refunds, a cash overpayment that becomes change, and a
