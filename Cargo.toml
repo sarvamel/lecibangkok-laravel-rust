@@ -51,7 +51,7 @@ sawomatang-laravel = { path = "../sawomatang-laravel-rust" }
 salakbali-laravel = { path = "../salakbali-laravel-rust" }
 markisaungu-laravel = { path = "../markisaungu-laravel-rust" }
 jeruknipis-laravel = { path = "../jeruknipis-laravel-rust" }
-jambubiji-laravel = { path = "../karung-laravel-rust" }
+jambubiji-laravel = { path = "../jambubiji-laravel-rust" }
 nanasmuda-laravel = { path = "../nanasmuda-laravel-rust" }
 
 # Applications choose their own driver. These features only let this crate
