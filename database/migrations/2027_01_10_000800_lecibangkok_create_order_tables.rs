@@ -3,7 +3,7 @@ use laravel::db::Transaction;
 /// Create the order, payment, refund, discount, and event tables.
 pub async fn migrate(tx: &mut Transaction<'_>) -> laravel::Result<()> {
     tx.schema()
-        .create("leci_orders", |table| {
+        .create("lecibangkok_orders", |table| {
             table.id();
             table.string("key").length(64).unique();
             table.big_integer("outlet_id");
@@ -39,11 +39,11 @@ pub async fn migrate(tx: &mut Transaction<'_>) -> laravel::Result<()> {
         .await?;
 
     tx.schema()
-        .create("leci_order_lines", |table| {
+        .create("lecibangkok_order_lines", |table| {
             table.id();
             table
                 .foreign_id("order_id")
-                .references("leci_orders")
+                .references("lecibangkok_orders")
                 .cascade_on_delete();
             table.big_integer("product_item_id");
             table.big_integer("variant_id").nullable();
@@ -64,11 +64,11 @@ pub async fn migrate(tx: &mut Transaction<'_>) -> laravel::Result<()> {
         .await?;
 
     tx.schema()
-        .create("leci_line_modifiers", |table| {
+        .create("lecibangkok_line_modifiers", |table| {
             table.id();
             table
                 .foreign_id("line_id")
-                .references("leci_order_lines")
+                .references("lecibangkok_order_lines")
                 .cascade_on_delete();
             table.big_integer("modifier_id");
             table.big_integer("quantity").default(1);
@@ -80,11 +80,11 @@ pub async fn migrate(tx: &mut Transaction<'_>) -> laravel::Result<()> {
         .await?;
 
     tx.schema()
-        .create("leci_payments", |table| {
+        .create("lecibangkok_payments", |table| {
             table.id();
             table
                 .foreign_id("order_id")
-                .references("leci_orders")
+                .references("lecibangkok_orders")
                 .cascade_on_delete();
             table.string("method").length(32);
             table.big_integer("amount");
@@ -100,11 +100,11 @@ pub async fn migrate(tx: &mut Transaction<'_>) -> laravel::Result<()> {
         .await?;
 
     tx.schema()
-        .create("leci_refunds", |table| {
+        .create("lecibangkok_refunds", |table| {
             table.id();
             table
                 .foreign_id("order_id")
-                .references("leci_orders")
+                .references("lecibangkok_orders")
                 .cascade_on_delete();
             table.big_integer("payment_id").nullable();
             table.big_integer("amount");
@@ -119,11 +119,11 @@ pub async fn migrate(tx: &mut Transaction<'_>) -> laravel::Result<()> {
         .await?;
 
     tx.schema()
-        .create("leci_order_discounts", |table| {
+        .create("lecibangkok_order_discounts", |table| {
             table.id();
             table
                 .foreign_id("order_id")
-                .references("leci_orders")
+                .references("lecibangkok_orders")
                 .cascade_on_delete();
             table.big_integer("coupon_id").nullable();
             table.string("code").length(64).nullable();
@@ -138,11 +138,11 @@ pub async fn migrate(tx: &mut Transaction<'_>) -> laravel::Result<()> {
         .await?;
 
     tx.schema()
-        .create("leci_order_events", |table| {
+        .create("lecibangkok_order_events", |table| {
             table.id();
             table
                 .foreign_id("order_id")
-                .references("leci_orders")
+                .references("lecibangkok_orders")
                 .cascade_on_delete();
             table.string("kind").length(32);
             table.json("payload").nullable();

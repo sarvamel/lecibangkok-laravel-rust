@@ -75,7 +75,7 @@ impl Cashier {
                                     ApplyStock::new(ledger_item, ledger_location.clone(), -line.quantity, "sale")
                                         .reference(format!("order:{}", order.key))
                                         .idempotency_key(format!(
-                                            "leci:sale:{}:{}:{idempotency_key}",
+                                            "lecibangkok:sale:{}:{}:{idempotency_key}",
                                             order.key, line.id
                                         )),
                                 )

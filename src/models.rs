@@ -175,7 +175,7 @@ impl OrderEventKind {
 }
 
 /// One sale at one register.
-#[model(table = "leci_orders")]
+#[model(table = "lecibangkok_orders")]
 pub struct Order {
     /// The primary key.
     pub id: i64,
@@ -247,7 +247,7 @@ pub struct Order {
 }
 
 /// One sellable line on an order.
-#[model(table = "leci_order_lines")]
+#[model(table = "lecibangkok_order_lines")]
 pub struct OrderLine {
     /// The primary key.
     pub id: i64,
@@ -289,7 +289,7 @@ pub struct OrderLine {
 }
 
 /// A modifier chosen for an order line.
-#[model(table = "leci_line_modifiers")]
+#[model(table = "lecibangkok_line_modifiers")]
 pub struct LineModifier {
     /// The primary key.
     pub id: i64,
@@ -307,7 +307,7 @@ pub struct LineModifier {
 }
 
 /// One payment against an order.
-#[model(table = "leci_payments")]
+#[model(table = "lecibangkok_payments")]
 pub struct OrderPayment {
     /// The primary key.
     pub id: i64,
@@ -333,7 +333,7 @@ pub struct OrderPayment {
 }
 
 /// One refund against an order.
-#[model(table = "leci_refunds")]
+#[model(table = "lecibangkok_refunds")]
 pub struct OrderRefund {
     /// The primary key.
     pub id: i64,
@@ -357,7 +357,7 @@ pub struct OrderRefund {
 }
 
 /// A coupon applied to an order.
-#[model(table = "leci_order_discounts")]
+#[model(table = "lecibangkok_order_discounts")]
 pub struct OrderDiscount {
     /// The primary key.
     pub id: i64,
@@ -380,7 +380,7 @@ pub struct OrderDiscount {
 }
 
 /// One state change on an order.
-#[model(table = "leci_order_events")]
+#[model(table = "lecibangkok_order_events")]
 pub struct OrderEvent {
     /// The primary key.
     pub id: i64,

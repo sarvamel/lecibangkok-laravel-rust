@@ -21,7 +21,7 @@ Package Laravel for Rust untuk order, baris order, pembayaran, refund, dan disko
 
 - Satu order bergerak `draft` → `confirmed` → `paid` → `fulfilled`, lalu bisa
   `void` (sebelum `fulfilled`) atau `refund`. `void` dan `refunded` final.
-- Setiap transisi menulis satu baris `leci_order_events`.
+- Setiap transisi menulis satu baris `lecibangkok_order_events`.
 - Total dihitung ulang setiap kali baris atau diskon berubah: `subtotal` dari
   `line_subtotal`, diskon dialokasikan ke baris lewat `dukupalembang::allocate`,
   service dan pajak mengikuti `Product::service_chargeable`/`taxable` serta tarif

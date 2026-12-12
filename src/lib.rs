@@ -1,7 +1,7 @@
 //! Orders, order lines, payments, refunds, and discounts for [Laravel for Rust](https://crates.io/crates/laravel-rust).
 //!
 //! An order moves through `draft`, `confirmed`, `paid`, and `fulfilled`, and can
-//! be voided or refunded. The cashier writes payments to `leci_payments`, stock
+//! be voided or refunded. The cashier writes payments to `lecibangkok_payments`, stock
 //! movements through `jambubiji`, kitchen fulfillments through `manggagedong`,
 //! coupon uses through `nanasmuda`, and loyalty points through `markisaungu`.
 //!

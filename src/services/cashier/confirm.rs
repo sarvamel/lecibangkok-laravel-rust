@@ -68,7 +68,7 @@ impl Cashier {
                                 owner.clone(),
                             )
                             .reference(owner.clone())
-                            .idempotency_key(format!("leci:claim:{}:{idempotency_key}", order.key)),
+                            .idempotency_key(format!("lecibangkok:claim:{}:{idempotency_key}", order.key)),
                         )
                         .await?;
                 }

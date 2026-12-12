@@ -102,7 +102,7 @@ async fn pays_in_full_and_marks_the_order_paid(_app: Application) -> laravel::Re
     let (item, _) = common::stocked("latte", 10_000).await;
     let order = open(&sale).await;
     cashier().add_line(order.id, AddLine::new(item, 2)).await?;
-    cashier().confirm(order.id, "leci:confirm:1").await?;
+    cashier().confirm(order.id, "lecibangkok:confirm:1").await?;
 
     let payment = cashier()
         .pay(order.id, Payment::new(PaymentMethodInput::Cash, 20_000, "IDR"))
@@ -125,7 +125,7 @@ async fn cash_overpayment_records_change(_app: Application) -> laravel::Result<(
     let (item, _) = common::stocked("latte", 10_000).await;
     let order = open(&sale).await;
     cashier().add_line(order.id, AddLine::new(item, 1)).await?;
-    cashier().confirm(order.id, "leci:confirm:1").await?;
+    cashier().confirm(order.id, "lecibangkok:confirm:1").await?;
 
     cashier()
         .pay(order.id, Payment::new(PaymentMethodInput::Cash, 12_000, "IDR"))
@@ -144,7 +144,7 @@ async fn non_cash_overpayment_is_rejected(_app: Application) -> laravel::Result<
     let (item, _) = common::stocked("latte", 10_000).await;
     let order = open(&sale).await;
     cashier().add_line(order.id, AddLine::new(item, 1)).await?;
-    cashier().confirm(order.id, "leci:confirm:1").await?;
+    cashier().confirm(order.id, "lecibangkok:confirm:1").await?;
 
     let result = cashier()
         .pay(order.id, Payment::new(PaymentMethodInput::Card, 12_000, "IDR"))
@@ -167,7 +167,7 @@ async fn a_payment_is_idempotent(_app: Application) -> laravel::Result<()> {
     let (item, _) = common::stocked("latte", 10_000).await;
     let order = open(&sale).await;
     cashier().add_line(order.id, AddLine::new(item, 1)).await?;
-    cashier().confirm(order.id, "leci:confirm:1").await?;
+    cashier().confirm(order.id, "lecibangkok:confirm:1").await?;
 
     let payment = Payment::new(PaymentMethodInput::Cash, 10_000, "IDR").idempotency_key("pay-1");
     let first = cashier().pay(order.id, payment.clone()).await?;
@@ -187,12 +187,12 @@ async fn fulfilling_a_stocked_order_moves_stock(_app: Application) -> laravel::R
     common::stock(&ledger_key, &sale.outlet_key, 10).await;
     let order = open(&sale).await;
     cashier().add_line(order.id, AddLine::new(item, 3)).await?;
-    cashier().confirm(order.id, "leci:confirm:1").await?;
+    cashier().confirm(order.id, "lecibangkok:confirm:1").await?;
     cashier()
         .pay(order.id, Payment::new(PaymentMethodInput::Cash, 30_000, "IDR"))
         .await?;
 
-    let result = cashier().fulfill(order.id, "leci:fulfill:1").await?;
+    let result = cashier().fulfill(order.id, "lecibangkok:fulfill:1").await?;
     assert_eq!(result.order.status, OrderStatus::Fulfilled);
 
     let location = format!("outlet:{}", sale.outlet_key);
@@ -200,7 +200,7 @@ async fn fulfilling_a_stocked_order_moves_stock(_app: Application) -> laravel::R
     assert_eq!(balance.quantity, 7);
 
     // Repeating the call returns the same order without moving stock again.
-    let again = cashier().fulfill(order.id, "leci:fulfill:2").await?;
+    let again = cashier().fulfill(order.id, "lecibangkok:fulfill:2").await?;
     assert_eq!(again.order.status, OrderStatus::Fulfilled);
     let balance = Ledger::new().balance(&ledger_key, &location).await?.expect("balance");
     assert_eq!(balance.quantity, 7);
@@ -215,12 +215,12 @@ async fn fulfilling_a_prepared_order_consumes_ingredients(_app: Application) -> 
     common::stock(&ingredient_key, &sale.outlet_key, 1_000).await;
     let order = open(&sale).await;
     cashier().add_line(order.id, AddLine::new(item, 2)).await?;
-    cashier().confirm(order.id, "leci:confirm:1").await?;
+    cashier().confirm(order.id, "lecibangkok:confirm:1").await?;
     cashier()
         .pay(order.id, Payment::new(PaymentMethodInput::Cash, 30_000, "IDR"))
         .await?;
 
-    let result = cashier().fulfill(order.id, "leci:fulfill:1").await?;
+    let result = cashier().fulfill(order.id, "lecibangkok:fulfill:1").await?;
     assert_eq!(result.order.status, OrderStatus::Fulfilled);
     assert_eq!(result.fulfillments.len(), 1);
 
@@ -263,11 +263,11 @@ async fn refunding_a_fulfilled_stocked_order_returns_stock_and_cash(_app: Applic
     common::stock(&ledger_key, &sale.outlet_key, 10).await;
     let order = open(&sale).await;
     cashier().add_line(order.id, AddLine::new(item, 2)).await?;
-    cashier().confirm(order.id, "leci:confirm:1").await?;
+    cashier().confirm(order.id, "lecibangkok:confirm:1").await?;
     cashier()
         .pay(order.id, Payment::new(PaymentMethodInput::Cash, 20_000, "IDR"))
         .await?;
-    cashier().fulfill(order.id, "leci:fulfill:1").await?;
+    cashier().fulfill(order.id, "lecibangkok:fulfill:1").await?;
 
     let refund = cashier().refund(order.id, Refund::new("returned")).await?;
     assert_eq!(refund.amount, 20_000);
@@ -293,7 +293,7 @@ async fn refunding_one_line_marks_the_order_partially_refunded(_app: Application
     let order = open(&sale).await;
     let latte_line = cashier().add_line(order.id, AddLine::new(latte, 1)).await?;
     cashier().add_line(order.id, AddLine::new(cake, 1)).await?;
-    cashier().confirm(order.id, "leci:confirm:1").await?;
+    cashier().confirm(order.id, "lecibangkok:confirm:1").await?;
     cashier()
         .pay(order.id, Payment::new(PaymentMethodInput::Cash, 15_000, "IDR"))
         .await?;
@@ -328,7 +328,7 @@ async fn claim_mode_holds_stock_until_the_order_is_voided(_app: Application) -> 
         ))
         .await?;
     cashier.add_line(order.id, AddLine::new(item, 4)).await?;
-    cashier.confirm(order.id, "leci:confirm:1").await?;
+    cashier.confirm(order.id, "lecibangkok:confirm:1").await?;
 
     let owner = format!("order:{}", order.key);
     let held = Ledger::new()
@@ -353,7 +353,7 @@ async fn voiding_a_confirmed_order_returns_a_partial_payment(_app: Application) 
     let (item, _) = common::stocked("latte", 10_000).await;
     let order = open(&sale).await;
     cashier().add_line(order.id, AddLine::new(item, 2)).await?;
-    cashier().confirm(order.id, "leci:confirm:1").await?;
+    cashier().confirm(order.id, "lecibangkok:confirm:1").await?;
     cashier()
         .pay(order.id, Payment::new(PaymentMethodInput::Cash, 5_000, "IDR"))
         .await?;
@@ -383,11 +383,11 @@ async fn cash_movements_use_the_sale_and_refund_kinds(_app: Application) -> lara
     common::stock(&ledger_key, &sale.outlet_key, 10).await;
     let order = open(&sale).await;
     cashier().add_line(order.id, AddLine::new(item, 1)).await?;
-    cashier().confirm(order.id, "leci:confirm:1").await?;
+    cashier().confirm(order.id, "lecibangkok:confirm:1").await?;
     cashier()
         .pay(order.id, Payment::new(PaymentMethodInput::Cash, 10_000, "IDR"))
         .await?;
-    cashier().fulfill(order.id, "leci:fulfill:1").await?;
+    cashier().fulfill(order.id, "lecibangkok:fulfill:1").await?;
     cashier().refund(order.id, Refund::new("returned")).await?;
 
     let movements = Outlets::new().cash_movements(sale.shift_id).await?;

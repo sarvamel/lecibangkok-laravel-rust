@@ -262,7 +262,7 @@ async fn reverse_line(
                 .apply(
                     ApplyStock::new(ledger_item, ledger_location.to_owned(), line.quantity, "refund")
                         .reference(format!("order:{}", order.key))
-                        .idempotency_key(format!("leci:refund:{refund_id}:{}", line.id)),
+                        .idempotency_key(format!("lecibangkok:refund:{refund_id}:{}", line.id)),
                 )
                 .await?;
         }
@@ -285,7 +285,7 @@ async fn reverse_points(order: &crate::models::Order) -> LeciResult<()> {
             RedeemPoints::new(member_id, order.points_earned, "order refunded")
                 .reference(format!("order:{}", order.key))
                 .order_key(order.key.clone())
-                .idempotency_key(format!("leci:points-refund:{}", order.key)),
+                .idempotency_key(format!("lecibangkok:points-refund:{}", order.key)),
         )
         .await?;
 

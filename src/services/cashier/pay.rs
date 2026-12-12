@@ -186,7 +186,7 @@ async fn award_points(member_id: Option<i64>, grand_total: i64, rate: i64, order
             EarnPoints::new(member_id, points, "order paid")
                 .reference(format!("order:{order_key}"))
                 .order_key(order_key)
-                .idempotency_key(format!("leci:points:{order_key}")),
+                .idempotency_key(format!("lecibangkok:points:{order_key}")),
         )
         .await?;
 

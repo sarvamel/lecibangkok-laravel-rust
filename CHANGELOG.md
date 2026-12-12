@@ -8,9 +8,9 @@ All notable changes to this project are documented here. The format follows
 
 ### Added
 
-- Orders in `leci_orders`, lines in `leci_order_lines`, line modifiers in
-  `leci_line_modifiers`, payments in `leci_payments`, refunds in `leci_refunds`,
-  discounts in `leci_order_discounts`, and events in `leci_order_events`.
+- Orders in `lecibangkok_orders`, lines in `lecibangkok_order_lines`, line modifiers in
+  `lecibangkok_line_modifiers`, payments in `lecibangkok_payments`, refunds in `lecibangkok_refunds`,
+  discounts in `lecibangkok_order_discounts`, and events in `lecibangkok_order_events`.
 - `Cashier::open`, `add_line`, `apply_coupon`, `confirm`, `pay`, `fulfill`,
   `void`, `refund`, `totals`, and read helpers for orders, lines, payments,
   refunds, discounts, events, and fulfillments.

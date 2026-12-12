@@ -206,7 +206,7 @@ pub(crate) async fn active_discount(order_id: i64) -> LeciResult<Option<OrderDis
 
 /// The stable kitchen key for one order line.
 pub(crate) fn fulfillment_key(order_key: &str, line_id: i64) -> String {
-    format!("leci:{}:{}", order_key, line_id)
+    format!("lecibangkok:{}:{}", order_key, line_id)
 }
 
 /// Releases every open stock claim an order holds.
