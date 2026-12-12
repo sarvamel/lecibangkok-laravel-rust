@@ -1,6 +1,6 @@
 use serde::{Deserialize, Serialize};
 
-/// A payment method accepted by [`Payment`].
+/// A payment method accepted by [`Payment`](super::Payment).
 #[derive(Clone, Copy, Debug, PartialEq, Eq, Serialize, Deserialize)]
 #[serde(rename_all = "snake_case")]
 pub enum PaymentMethodInput {
