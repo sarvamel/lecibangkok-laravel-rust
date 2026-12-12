@@ -1,7 +1,9 @@
 //! Orders, order lines, payments, refunds, and discounts for [Laravel for Rust](https://crates.io/crates/laravel-rust).
 //!
-//! [`LeciBangkokServiceProvider`] registers the package's migrations. Register it in
-//! your application:
+//! An order moves through `draft`, `confirmed`, `paid`, and `fulfilled`, and can
+//! be voided or refunded. The cashier writes payments to `leci_payments`, stock
+//! movements through `jambubiji`, kitchen fulfillments through `manggagedong`,
+//! coupon uses through `nanasmuda`, and loyalty points through `markisaungu`.
 //!
 //! ```no_run
 //! use laravel::Application;
@@ -14,6 +16,20 @@
 //!     .create();
 //! ```
 
+mod error;
+mod models;
 mod provider;
+mod services;
+mod support;
 
+pub use error::{LeciError, LeciResult};
+pub use models::{
+    LineModifier, LineStatus, Order, OrderDiscount, OrderEvent, OrderEventKind, OrderLine, OrderPayment, OrderRefund,
+    OrderStatus, PaymentMethod, PaymentStatus, RefundStatus,
+};
 pub use provider::LeciBangkokServiceProvider;
+pub use services::cashier::Cashier;
+pub use support::{
+    AddLine, CashierConfig, FulfillmentResult, NewOrder, OrderTotals, Payment, PaymentMethodInput, Refund,
+    ReservationMode,
+};

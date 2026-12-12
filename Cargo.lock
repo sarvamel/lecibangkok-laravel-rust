@@ -2324,6 +2324,7 @@ dependencies = [
  "salakbali-laravel",
  "sawomatang-laravel",
  "serde",
+ "serde_json",
  "thiserror",
  "tokio",
 ]
@@ -2418,6 +2419,7 @@ version = "0.1.0"
 dependencies = [
  "jambubiji-laravel",
  "laravel-rust",
+ "nanasmadu-laravel",
  "pisangambon-laravel",
  "sawomatang-laravel",
  "serde",
@@ -2432,6 +2434,7 @@ dependencies = [
  "laravel-rust",
  "salakbali-laravel",
  "serde",
+ "serde_json",
  "thiserror",
 ]
 

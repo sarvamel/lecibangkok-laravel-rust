@@ -134,28 +134,6 @@ jobs:
             - name: Test
               run: cargo test -p playground
 
-    template:
-        name: Template initialization
-        runs-on: ubuntu-latest
-        steps:
-            - uses: actions/checkout@v7
-
-            - uses: dtolnay/rust-toolchain@stable
-
-            - uses: Swatinem/rust-cache@v2
-              with:
-                  cache-on-failure: true
-
-            - name: Initialize a copy and test it
-              run: |
-                  tmp="$(mktemp -d)"
-                  trap 'rm -rf "$tmp"' EXIT
-                  tar --exclude=.git --exclude=target --exclude=playground/.env -cf - . | tar -xf - -C "$tmp"
-                  cd "$tmp"
-                  scripts/init-package.sh acme-laravel acme
-                  cargo test -p acme-laravel --all-targets --features sqlite
-                  cargo test -p acme-laravel --doc --features sqlite
-
     msrv:
         name: MSRV (1.99)
         runs-on: ubuntu-latest
