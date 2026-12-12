@@ -3,7 +3,7 @@
 Package Laravel for Rust untuk order, baris order, pembayaran, refund, dan diskon.
 
 - Crate: `lecibangkok-laravel`
-- Provider: `LeciBangkokServiceProvider`
+- Provider: `LecibangkokServiceProvider`
 - Target: Rust 1.99, edition 2024, `laravel-rust` 0.3.0
 
 ## Tipe

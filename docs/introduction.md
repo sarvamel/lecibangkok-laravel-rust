@@ -4,16 +4,16 @@
 diskon untuk aplikasi Laravel for Rust. Ia memegang satu transaksi penjualan dan
 memanggil package lain untuk stok, dapur, kupon, dan loyalitas.
 
-Provider `LeciBangkokServiceProvider` mendaftarkan migrasi package. Daftarkan
+Provider `LecibangkokServiceProvider` mendaftarkan migrasi package. Daftarkan
 provider beserta dependency-nya di aplikasi:
 
 ```rust
 use laravel::Application;
-use lecibangkok_laravel::LeciBangkokServiceProvider;
+use lecibangkok_laravel::LecibangkokServiceProvider;
 
 let app = Application::configure()
     .with_providers(|providers| {
-        providers.add(LeciBangkokServiceProvider);
+        providers.add(LecibangkokServiceProvider);
     })
     .create();
 ```

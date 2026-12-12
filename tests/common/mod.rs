@@ -1,35 +1,35 @@
 use laravel::foundation::{Application, ApplicationBuilder};
 
-use dukupalembang_laravel::DukuPalembangServiceProvider;
+use dukupalembang_laravel::DukupalembangServiceProvider;
 use jambubiji_laravel::JambubijiServiceProvider;
-use jeruknipis_laravel::{JerukNipisServiceProvider, NewOutlet, NewRegister, OpenShift, Outlets};
-use manggagedong_laravel::ManggaGedongServiceProvider;
-use markisaungu_laravel::MarkisaUnguServiceProvider;
-use nanasmadu_laravel::{Catalog, Channel, NanasMaduServiceProvider, NewItem, NewPrice, NewProduct, StockMode};
+use jeruknipis_laravel::{JeruknipisServiceProvider, NewOutlet, NewRegister, OpenShift, Outlets};
+use manggagedong_laravel::ManggagedongServiceProvider;
+use markisaungu_laravel::MarkisaunguServiceProvider;
+use nanasmadu_laravel::{Catalog, Channel, NanasmaduServiceProvider, NewItem, NewPrice, NewProduct, StockMode};
 use nanasmuda_laravel::NanasmudaServiceProvider;
-use pisangambon_laravel::{NewRecipe, NewRecipeLine, PisangAmbonServiceProvider, Recipes};
-use salakbali_laravel::{ContactKind, Contacts, NewContact, SalakBaliServiceProvider};
-use sawomatang_laravel::SawoMatangServiceProvider;
+use pisangambon_laravel::{NewRecipe, NewRecipeLine, PisangambonServiceProvider, Recipes};
+use salakbali_laravel::{ContactKind, Contacts, NewContact, SalakbaliServiceProvider};
+use sawomatang_laravel::SawomatangServiceProvider;
 
 use jambubiji_laravel::{ApplyStock, Ledger};
-use lecibangkok_laravel::LeciBangkokServiceProvider;
+use lecibangkok_laravel::LecibangkokServiceProvider;
 
 /// Build the test application shared by the package's integration tests.
 pub fn configure() -> ApplicationBuilder {
     let builder = Application::configure()
         .for_testing(env!("CARGO_MANIFEST_DIR"))
         .with_providers(|providers| {
-            providers.add(DukuPalembangServiceProvider);
-            providers.add(SawoMatangServiceProvider);
-            providers.add(SalakBaliServiceProvider);
-            providers.add(NanasMaduServiceProvider);
-            providers.add(PisangAmbonServiceProvider);
-            providers.add(ManggaGedongServiceProvider);
-            providers.add(JerukNipisServiceProvider);
-            providers.add(MarkisaUnguServiceProvider);
+            providers.add(DukupalembangServiceProvider);
+            providers.add(SawomatangServiceProvider);
+            providers.add(SalakbaliServiceProvider);
+            providers.add(NanasmaduServiceProvider);
+            providers.add(PisangambonServiceProvider);
+            providers.add(ManggagedongServiceProvider);
+            providers.add(JeruknipisServiceProvider);
+            providers.add(MarkisaunguServiceProvider);
             providers.add(JambubijiServiceProvider);
             providers.add(NanasmudaServiceProvider);
-            providers.add(LeciBangkokServiceProvider);
+            providers.add(LecibangkokServiceProvider);
         })
         .refresh_database();
 

@@ -7,11 +7,11 @@
 //!
 //! ```no_run
 //! use laravel::Application;
-//! use lecibangkok_laravel::LeciBangkokServiceProvider;
+//! use lecibangkok_laravel::LecibangkokServiceProvider;
 //!
 //! let _app = Application::configure()
 //!     .with_providers(|providers| {
-//!         providers.add(LeciBangkokServiceProvider);
+//!         providers.add(LecibangkokServiceProvider);
 //!     })
 //!     .create();
 //! ```
@@ -27,7 +27,7 @@ pub use models::{
     LineModifier, LineStatus, Order, OrderDiscount, OrderEvent, OrderEventKind, OrderLine, OrderPayment, OrderRefund,
     OrderStatus, PaymentMethod, PaymentStatus, RefundStatus,
 };
-pub use provider::LeciBangkokServiceProvider;
+pub use provider::LecibangkokServiceProvider;
 pub use services::cashier::Cashier;
 pub use support::{
     AddLine, CashierConfig, FulfillmentResult, NewOrder, OrderTotals, Payment, PaymentMethodInput, Refund,

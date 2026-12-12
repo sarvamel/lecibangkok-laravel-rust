@@ -1,12 +1,12 @@
 use laravel::Application;
 use laravel::foundation::ApplicationBuilder;
 
-use lecibangkok_laravel::LeciBangkokServiceProvider;
+use lecibangkok_laravel::LecibangkokServiceProvider;
 
 pub(crate) fn configure() -> ApplicationBuilder {
     Application::configure()
         .with_providers(|providers| {
-            providers.add(LeciBangkokServiceProvider);
+            providers.add(LecibangkokServiceProvider);
         })
         .with_routing(|routing, _| {
             routing.web(|route| {
