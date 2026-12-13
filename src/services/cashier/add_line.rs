@@ -1,6 +1,6 @@
 use laravel::db::{self, Transaction};
 use laravel::model::create;
-use nanasmadu_laravel::{Catalog, Modifier, StockMode, Variant};
+use nanasmadu_laravel::{Catalog, Modifier, StockMode, VariantId};
 use pisangambon_laravel::Recipes;
 
 use crate::error::{LeciError, LeciResult};
@@ -41,9 +41,8 @@ impl Cashier {
             }
 
             if let Some(variant_id) = variant_id {
-                let variant = Variant::query()
-                    .filter(Variant::id.eq(variant_id))
-                    .first()
+                let variant = Catalog::new()
+                    .find_variant_by_id(VariantId::new(variant_id))
                     .await?
                     .ok_or(LeciError::VariantNotFound(variant_id))?;
 
