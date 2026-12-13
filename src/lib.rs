@@ -17,12 +17,14 @@
 //! ```
 
 mod error;
+mod events;
 mod models;
 mod provider;
 mod services;
 mod support;
 
 pub use error::{LeciError, LeciResult};
+pub use events::{OrderFulfilled, OrderPaid, OrderRefunded};
 pub use models::{
     LineModifier, LineStatus, Order, OrderDiscount, OrderEvent, OrderEventKind, OrderLine, OrderPayment, OrderRefund,
     OrderStatus, PaymentMethod, PaymentStatus, RefundStatus,

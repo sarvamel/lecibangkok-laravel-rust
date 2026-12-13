@@ -1,4 +1,4 @@
-use manggagedong_laravel::Fulfillment;
+use manggagedong_laravel::Kitchen;
 
 use crate::error::LeciResult;
 use crate::models::{LineModifier, Order, OrderDiscount, OrderEvent, OrderLine, OrderPayment, OrderRefund};
@@ -83,11 +83,7 @@ impl Cashier {
     /// Lists the kitchen records of an order and re-reads the order.
     pub async fn fulfillments(&self, order_id: i64) -> LeciResult<FulfillmentResult> {
         let order = super::order(order_id).await?;
-        let fulfillments = Fulfillment::query()
-            .filter(Fulfillment::order_key.eq(order.key.as_str()))
-            .order_by(Fulfillment::id)
-            .get()
-            .await?;
+        let fulfillments = Kitchen::new().fulfillments_for_order(order.key.as_str()).await?;
 
         Ok(FulfillmentResult { order, fulfillments })
     }
