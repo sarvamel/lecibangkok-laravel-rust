@@ -1,6 +1,6 @@
 use laravel::db::{self, Transaction};
 use laravel::model::create;
-use nanasmadu_laravel::{Catalog, Modifier, StockMode, VariantId};
+use nanasmadu_laravel::{Catalog, ModifierId, StockMode, VariantId};
 use pisangambon_laravel::Recipes;
 
 use crate::error::{LeciError, LeciResult};
@@ -68,9 +68,8 @@ impl Cashier {
             let mut modifier_total = 0i64;
 
             for modifier_id in &modifier_ids {
-                let modifier = Modifier::query()
-                    .filter(Modifier::id.eq(*modifier_id))
-                    .first()
+                let modifier = Catalog::new()
+                    .find_modifier_by_id(ModifierId::new(*modifier_id))
                     .await?
                     .ok_or(LeciError::ModifierNotFound(*modifier_id))?;
 

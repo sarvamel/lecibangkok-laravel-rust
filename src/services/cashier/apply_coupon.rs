@@ -1,6 +1,6 @@
 use laravel::db::{self, Transaction};
 use laravel::model::{create, update};
-use nanasmuda_laravel::{AppliedDiscount, CouponEngine, Money, Redeemer, Redemption};
+use nanasmuda_laravel::{AppliedDiscount, CouponEngine, Money, Redeemer};
 
 use crate::error::{LeciError, LeciResult};
 use crate::models::{LineStatus, OrderDiscount, OrderStatus};
@@ -72,12 +72,6 @@ impl Cashier {
                     Some(redeemer.as_ref().unwrap_or(&fallback)),
                 )
                 .await?;
-            let redemption = Redemption::query()
-                .filter(Redemption::coupon_id.eq(applied.coupon_id))
-                .filter(Redemption::revoked_at.is_null())
-                .order_by(Redemption::id.desc())
-                .first()
-                .await?;
 
             create!(OrderDiscount {
                 order_id: order.id,
@@ -85,7 +79,7 @@ impl Cashier {
                 code: Some(applied.code.clone()),
                 amount: applied.discount,
                 currency: applied.currency.clone(),
-                redemption_id: redemption.map(|redemption| redemption.id),
+                redemption_id: applied.redemption_id,
                 revoked_at: None,
                 ..
             })

@@ -3,12 +3,13 @@
 mod common;
 
 use laravel::Application;
+use laravel::event;
 
 use jambubiji_laravel::{ClaimQuery, ClaimStatus, Ledger};
 use jeruknipis_laravel::{CashMovementKind, Outlets};
 use lecibangkok_laravel::{
-    AddLine, Cashier, LeciError, NewOrder, OrderEventKind, OrderStatus, Payment, PaymentMethodInput, Refund,
-    ReservationMode,
+    AddLine, Cashier, LeciError, NewOrder, OrderEventKind, OrderFulfilled, OrderPaid, OrderRefunded, OrderStatus,
+    Payment, PaymentMethodInput, Refund, ReservationMode,
 };
 use nanasmadu_laravel::Channel;
 use nanasmuda_laravel::{CouponEngine, NewCoupon};
@@ -410,6 +411,34 @@ async fn lists_the_orders_opened_on_a_shift(_app: Application) -> laravel::Resul
     let ids: Vec<i64> = orders.iter().map(|order| order.id).collect();
 
     assert_eq!(ids, vec![first.id, second.id]);
+
+    Ok(())
+}
+
+#[laravel::test(app = common::create)]
+async fn dispatches_paid_fulfilled_and_refunded_after_commit(_app: Application) -> laravel::Result<()> {
+    let sale = common::sale("outlet-a").await;
+    let (item, ledger_key) = common::stocked("latte", 10_000).await;
+    common::stock(&ledger_key, &sale.outlet_key, 10).await;
+    let order = open(&sale).await;
+    cashier().add_line(order.id, AddLine::new(item, 1)).await?;
+    cashier().confirm(order.id, "lecibangkok:confirm:1").await?;
+
+    let events = event::fake();
+
+    cashier()
+        .pay(order.id, Payment::new(PaymentMethodInput::Cash, 10_000, "IDR"))
+        .await?;
+    events.assert_dispatched_where::<OrderPaid>(|paid| paid.order_id == order.id && paid.grand_total == 10_000);
+
+    cashier().fulfill(order.id, "lecibangkok:fulfill:1").await?;
+    events.assert_dispatched_where::<OrderFulfilled>(|fulfilled| fulfilled.order_id == order.id);
+
+    let refund = cashier().refund(order.id, Refund::new("returned")).await?;
+    events.assert_dispatched_where::<OrderRefunded>(|refunded| {
+        refunded.order_id == order.id && refunded.refund_id == refund.id && refunded.amount == refund.amount
+    });
+    events.assert_dispatched_times::<OrderRefunded>(1);
 
     Ok(())
 }

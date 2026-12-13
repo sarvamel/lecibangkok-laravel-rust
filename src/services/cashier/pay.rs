@@ -4,6 +4,7 @@ use laravel::model::{create, update};
 use markisaungu_laravel::{EarnPoints, Loyalty};
 
 use crate::error::{LeciError, LeciResult};
+use crate::events::OrderPaid;
 use crate::models::{OrderEventKind, OrderPayment, OrderStatus, PaymentMethod, PaymentStatus};
 use crate::support::{Payment, PaymentMethodInput, normalize_currency, normalize_optional, now};
 
@@ -30,110 +31,128 @@ impl Cashier {
         let method = payment_method(method);
         let points_rate = self.config.points_per_100_minor;
 
-        let outcome = db::transaction(async |_tx: &mut Transaction<'_>| -> laravel::Result<OrderPayment> {
-            let mut order = super::lock_order(order_id).await?;
+        let outcome = db::transaction(
+            async |_tx: &mut Transaction<'_>| -> laravel::Result<(OrderPayment, Option<OrderPaid>)> {
+                let mut order = super::lock_order(order_id).await?;
 
-            if let Some(key) = &idempotency_key
-                && let Some(existing) = OrderPayment::query()
-                    .filter(OrderPayment::idempotency_key.eq(key.as_str()))
-                    .first()
-                    .await?
-            {
-                return Ok(existing);
-            }
-
-            if order.currency != currency {
-                return Err(LeciError::CurrencyMismatch {
-                    expected: order.currency.clone(),
-                    found: currency,
+                if let Some(key) = &idempotency_key
+                    && let Some(existing) = OrderPayment::query()
+                        .filter(OrderPayment::idempotency_key.eq(key.as_str()))
+                        .first()
+                        .await?
+                {
+                    return Ok((existing, None));
                 }
-                .into());
-            }
 
-            if order.status != OrderStatus::Confirmed {
-                return Err(LeciError::InvalidStatus {
-                    id: order.id,
-                    status: order.status.as_str().to_owned(),
-                    action: "take a payment".to_owned(),
+                if order.currency != currency {
+                    return Err(LeciError::CurrencyMismatch {
+                        expected: order.currency.clone(),
+                        found: currency,
+                    }
+                    .into());
                 }
-                .into());
-            }
 
-            let paid_total = captured_total(order.id).await?;
-            let remaining = order
-                .grand_total
-                .checked_sub(paid_total)
-                .ok_or(LeciError::InvalidAmount(order.grand_total))?;
-
-            if remaining <= 0 {
-                return Err(LeciError::InvalidStatus {
-                    id: order.id,
-                    status: order.status.as_str().to_owned(),
-                    action: "take a payment".to_owned(),
+                if order.status != OrderStatus::Confirmed {
+                    return Err(LeciError::InvalidStatus {
+                        id: order.id,
+                        status: order.status.as_str().to_owned(),
+                        action: "take a payment".to_owned(),
+                    }
+                    .into());
                 }
-                .into());
-            }
 
-            if amount > remaining && !method.is_cash() {
-                return Err(LeciError::Overpayment { amount, remaining }.into());
-            }
+                let paid_total = captured_total(order.id).await?;
+                let remaining = order
+                    .grand_total
+                    .checked_sub(paid_total)
+                    .ok_or(LeciError::InvalidAmount(order.grand_total))?;
 
-            let payment = create!(OrderPayment {
-                order_id: order.id,
-                method,
-                amount,
-                currency: order.currency.clone(),
-                reference,
-                status: PaymentStatus::Captured,
-                paid_at: now(),
-                idempotency_key,
-                ..
-            })
-            .await?;
+                if remaining <= 0 {
+                    return Err(LeciError::InvalidStatus {
+                        id: order.id,
+                        status: order.status.as_str().to_owned(),
+                        action: "take a payment".to_owned(),
+                    }
+                    .into());
+                }
 
-            if method.is_cash() {
-                Outlets::new()
-                    .record_cash(
-                        order.shift_id,
-                        NewCashMovement::new(CashMovementKind::Sale, amount).reference(format!("order:{}", order.key)),
-                    )
-                    .await?;
-            }
+                if amount > remaining && !method.is_cash() {
+                    return Err(LeciError::Overpayment { amount, remaining }.into());
+                }
 
-            let paid_total = paid_total.checked_add(amount).ok_or(LeciError::InvalidAmount(amount))?;
-
-            if paid_total >= order.grand_total {
-                let change_total = paid_total - order.grand_total;
-                let paid_at = now();
-                let points_earned = award_points(order.member_id, order.grand_total, points_rate, &order.key).await?;
-
-                update!(order {
-                    status: OrderStatus::Paid,
-                    paid_total: paid_total,
-                    change_total: change_total,
-                    paid_at: Some(paid_at),
-                    points_earned: points_earned
+                let payment = create!(OrderPayment {
+                    order_id: order.id,
+                    method,
+                    amount,
+                    currency: order.currency.clone(),
+                    reference,
+                    status: PaymentStatus::Captured,
+                    paid_at: now(),
+                    idempotency_key,
+                    ..
                 })
                 .await?;
 
-                event(
-                    order.id,
-                    OrderEventKind::Paid,
-                    Some(serde_json::json!({
-                        "paid_total": paid_total,
-                        "change_total": change_total,
-                    })),
-                )
-                .await?;
-            } else {
-                update!(order { paid_total: paid_total }).await?;
-            }
+                if method.is_cash() {
+                    Outlets::new()
+                        .record_cash(
+                            order.shift_id,
+                            NewCashMovement::new(CashMovementKind::Sale, amount)
+                                .reference(format!("order:{}", order.key)),
+                        )
+                        .await?;
+                }
 
-            Ok(payment)
-        })
+                let paid_total = paid_total.checked_add(amount).ok_or(LeciError::InvalidAmount(amount))?;
+
+                let mut paid = None;
+
+                if paid_total >= order.grand_total {
+                    let change_total = paid_total - order.grand_total;
+                    let paid_at = now();
+                    let points_earned =
+                        award_points(order.member_id, order.grand_total, points_rate, &order.key).await?;
+
+                    update!(order {
+                        status: OrderStatus::Paid,
+                        paid_total: paid_total,
+                        change_total: change_total,
+                        paid_at: Some(paid_at),
+                        points_earned: points_earned
+                    })
+                    .await?;
+
+                    event(
+                        order.id,
+                        OrderEventKind::Paid,
+                        Some(serde_json::json!({
+                            "paid_total": paid_total,
+                            "change_total": change_total,
+                        })),
+                    )
+                    .await?;
+
+                    paid = Some(OrderPaid {
+                        order_id: order.id,
+                        grand_total: order.grand_total,
+                        currency: order.currency.clone(),
+                    });
+                } else {
+                    update!(order { paid_total: paid_total }).await?;
+                }
+
+                Ok((payment, paid))
+            },
+        )
         .await;
 
-        crate::error::unpack(outcome)
+        let (payment, paid) = crate::error::unpack(outcome)?;
+
+        if let Some(paid) = paid {
+            paid.dispatch().await?;
+        }
+
+        Ok(payment)
     }
 }
 

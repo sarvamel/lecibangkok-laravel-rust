@@ -1,10 +1,11 @@
 use jambubiji_laravel::{ApplyStock, Ledger};
 use laravel::db::{self, Transaction};
 use laravel::model::update;
-use manggagedong_laravel::{FulfillOrderLine, Fulfillment, Kitchen};
+use manggagedong_laravel::{FulfillOrderLine, Kitchen};
 use nanasmadu_laravel::StockMode;
 
 use crate::error::{LeciError, LeciResult};
+use crate::events::OrderFulfilled;
 use crate::models::{LineStatus, OrderEventKind, OrderStatus};
 use crate::support::{FulfillmentResult, location, normalize_key, now};
 
@@ -19,17 +20,13 @@ impl Cashier {
         let idempotency_key = normalize_key(idempotency_key)?;
 
         let outcome = db::transaction(
-            async |_tx: &mut Transaction<'_>| -> laravel::Result<FulfillmentResult> {
+            async |_tx: &mut Transaction<'_>| -> laravel::Result<(FulfillmentResult, bool)> {
                 let mut order = super::lock_order(order_id).await?;
 
                 if order.status == OrderStatus::Fulfilled {
-                    let fulfillments = Fulfillment::query()
-                        .filter(Fulfillment::order_key.eq(order.key.as_str()))
-                        .order_by(Fulfillment::id)
-                        .get()
-                        .await?;
+                    let fulfillments = Kitchen::new().fulfillments_for_order(order.key.as_str()).await?;
 
-                    return Ok(FulfillmentResult { order, fulfillments });
+                    return Ok((FulfillmentResult { order, fulfillments }, false));
                 }
 
                 if order.status != OrderStatus::Paid {
@@ -98,11 +95,21 @@ impl Cashier {
                 )
                 .await?;
 
-                Ok(FulfillmentResult { order, fulfillments })
+                Ok((FulfillmentResult { order, fulfillments }, true))
             },
         )
         .await;
 
-        crate::error::unpack(outcome)
+        let (result, fulfilled) = crate::error::unpack(outcome)?;
+
+        if fulfilled {
+            OrderFulfilled {
+                order_id: result.order.id,
+            }
+            .dispatch()
+            .await?;
+        }
+
+        Ok(result)
     }
 }
