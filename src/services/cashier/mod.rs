@@ -15,7 +15,7 @@ use std::collections::BTreeMap;
 use jambubiji_laravel::{ClaimQuery, ClaimStatus, Ledger};
 use jeruknipis_laravel::{Outlet, Outlets, ShiftStatus};
 use laravel::model::{create, update};
-use nanasmadu_laravel::{Item, Product, StockMode};
+use nanasmadu_laravel::{Catalog, Item, ItemId, Product, StockMode};
 use pisangambon_laravel::Recipes;
 
 use crate::error::{LeciError, LeciResult};
@@ -116,18 +116,18 @@ pub(crate) async fn line_modifiers(line_id: i64) -> LeciResult<Vec<LineModifier>
 }
 
 pub(crate) async fn product(item_id: i64) -> LeciResult<Product> {
-    Product::query()
-        .filter(Product::item_id.eq(item_id))
-        .first()
-        .await?
+    Catalog::new()
+        .find_product_by_item(item_id)
+        .await
+        .map_err(|error| LeciError::Database(error.into()))?
         .ok_or(LeciError::ProductNotFound(item_id))
 }
 
 pub(crate) async fn item(item_id: i64) -> LeciResult<Item> {
-    Item::query()
-        .filter(Item::id.eq(item_id))
-        .first()
-        .await?
+    Catalog::new()
+        .find_item_by_id(ItemId::new(item_id))
+        .await
+        .map_err(|error| LeciError::Database(error.into()))?
         .ok_or(LeciError::ProductNotFound(item_id))
 }
 
