@@ -61,9 +61,11 @@ cargo clippy -p lecibangkok-laravel --all-targets --features sqlite -- -D warnin
 
 ## Instalasi
 
-Selama package belum dipublikasikan, gunakan path dependency ke direktori sibling:
+Crate tersedia di crates.io:
 
 ```toml
 [dependencies]
-lecibangkok-laravel = { path = "../lecibangkok-laravel-rust" }
+lecibangkok-laravel = "0.1"
 ```
+
+Daftarkan `LecibangkokServiceProvider`; lihat `docs/installation.md` untuk langkah lengkap.
