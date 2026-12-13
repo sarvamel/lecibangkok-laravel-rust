@@ -15,6 +15,7 @@ Package Laravel for Rust untuk order, baris order, pembayaran, refund, dan disko
 - `PaymentMethod`, `PaymentStatus`, `RefundStatus`, `OrderEventKind`.
 - `NewOrder`, `AddLine`, `Payment`, `PaymentMethodInput`, `Refund`,
   `CashierConfig`, `ReservationMode`, `OrderTotals`, `FulfillmentResult`.
+- `OrderPaid`, `OrderFulfilled`, `OrderRefunded` (event after-commit).
 - `Cashier`, `LeciError`, `LeciResult`.
 
 ## Aturan
@@ -49,6 +50,9 @@ Package Laravel for Rust untuk order, baris order, pembayaran, refund, dan disko
   sebelum `fulfill` tidak menyentuh stok karena belum ada movement.
 - `lecibangkok` memegang transaksi luar; panggilan package daun berjalan sebagai
   savepoint di dalamnya.
+- `pay` yang melunasi order mengirim `OrderPaid`, `fulfill` yang berhasil mengirim
+  `OrderFulfilled`, dan `refund` baru mengirim `OrderRefunded`. Event dikirim setelah
+  transaksi commit; pengulangan idempotent tidak mengirim event kedua.
 - Package ini tidak memuat UI, auth, atau HTTP.
 
 ## Test

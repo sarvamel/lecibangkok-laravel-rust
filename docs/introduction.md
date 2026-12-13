@@ -48,3 +48,8 @@ assert_eq!(result.order.status, lecibangkok_laravel::OrderStatus::Fulfilled);
 Mode reservasi dipilih lewat `Cashier::with_reservation`. Default `None` tidak
 menahan stok; `Claim` membuat claim `order:<key>` saat `confirm` lalu
 me-release-nya saat `fulfill` atau `void`.
+
+Saat order lunas, terpenuhi, atau direfund, `Cashier` mengirim event `OrderPaid`,
+`OrderFulfilled`, atau `OrderRefunded` setelah transaksi commit. Listener aplikasi
+dapat memakainya untuk struk, notifikasi, atau sinkronisasi tanpa membaca ulang
+tabel order.
