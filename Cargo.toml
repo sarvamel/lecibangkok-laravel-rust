@@ -1,6 +1,6 @@
 [package]
 name = "lecibangkok-laravel"
-version = "0.1.2"
+version = "0.1.8"
 edition = "2024"
 rust-version = "1.99"
 description = "Orders, order lines, payments, refunds, and discounts for Laravel for Rust."
@@ -43,16 +43,16 @@ laravel-rust = { version = "0.3.0", default-features = false, features = ["datab
 serde = { version = "1", features = ["derive"] }
 serde_json = "1"
 thiserror = "2"
-nanasmadu-laravel = "0.1.2"
-pisangambon-laravel = "0.1.0"
-manggagedong-laravel = "0.1.2"
-dukupalembang-laravel = "0.1.0"
-sawomatang-laravel = "0.1.0"
-salakbali-laravel = "0.1.0"
-markisaungu-laravel = "0.1.0"
-jeruknipis-laravel = "0.1.0"
-jambubiji-laravel = "0.1.0"
-nanasmuda-laravel = "0.1.3"
+nanasmadu-laravel = "0.1.8"
+pisangambon-laravel = "0.1.8"
+manggagedong-laravel = "0.1.8"
+dukupalembang-laravel = "0.1.8"
+sawomatang-laravel = "0.1.8"
+salakbali-laravel = "0.1.8"
+markisaungu-laravel = "0.1.8"
+jeruknipis-laravel = "0.1.8"
+jambubiji-laravel = "0.1.8"
+nanasmuda-laravel = "0.1.8"
 
 # Applications choose their own driver. These features only let this crate
 # build on its own, for `cargo publish` and docs.rs.
