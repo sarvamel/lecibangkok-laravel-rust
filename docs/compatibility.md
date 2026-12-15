@@ -7,7 +7,7 @@ covers, how the version was released, and the drift found at commit `63f4d0c`.
 
 | Item | Value | Source |
 | --- | --- | --- |
-| Package | `lecibangkok-laravel` 0.1.2 | `Cargo.toml:1-5`, `Cargo.lock:2318-2319` |
+| Package | `lecibangkok-laravel` 0.1.8 | `Cargo.toml:1-5`, `Cargo.lock:2318-2319` |
 | Library name | `lecibangkok_laravel` | `Cargo.toml:22-23` |
 | Edition | 2024 | `Cargo.toml:4-4` |
 | MSRV | Rust 1.99 | `Cargo.toml:5-5` |
