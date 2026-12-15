@@ -68,6 +68,15 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "e9d4ee0d472d1cd2e28c97dfa124b3d8d992e10eb0a035f33f5d12e3a177ba3b"
 
 [[package]]
+name = "android_system_properties"
+version = "0.1.7"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "204ddd8b860c1ff4b89d3cef1d23180caa4d0c34d34c9c2b009bc441ffb94d0f"
+dependencies = [
+ "libc",
+]
+
+[[package]]
 name = "anstream"
 version = "1.0.1"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -515,16 +524,6 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "8f7f11958434c85b6efac08f8299dc08bd263184ce080232e2168940cda4368e"
 
 [[package]]
-name = "combine"
-version = "4.6.10"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "4975c25ba6a0c525b83d1595ce81a38c8fdfe494c9d54a16d4b5509c57f8dc22"
-dependencies = [
- "bytes",
- "memchr",
-]
-
-[[package]]
 name = "comfy-table"
 version = "7.2.2"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -805,9 +804,9 @@ checksum = "1aaf95b3e5c8f23aa320147307562d361db0ae0d51242340f558153b4eb2439b"
 
 [[package]]
 name = "dukupalembang-laravel"
-version = "0.1.1"
+version = "0.1.8"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "88e7a6f7ea12762db3474174e373f90b9ce8f0418a1b916898b3699c20a44117"
+checksum = "15cbbd2815a9e1b5d570163fed7cd42faf2894bde8e16680f898579ca95fabba"
 dependencies = [
  "laravel-rust",
  "serde",
@@ -1518,9 +1517,9 @@ checksum = "3bd1574e617a9a6c1f8f8181bd7e841e1f20e4277607ef28945765188d6284d4"
 
 [[package]]
 name = "jambubiji-laravel"
-version = "0.1.1"
+version = "0.1.8"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "72f30559bf58c11a608bafdb68ebf7435eacf527f2c3c427dde398db6789357e"
+checksum = "4b4d182ca61d24b56fdb486fab859045dcd88477e41ddc65e0b6442dc6512ee9"
 dependencies = [
  "laravel-rust",
  "serde",
@@ -1529,9 +1528,9 @@ dependencies = [
 
 [[package]]
 name = "jeruknipis-laravel"
-version = "0.1.1"
+version = "0.1.8"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "a37fa520ef6b8e52d5c2d81a68c39f1fdb51a0f2a83e61bc91671250e827c6a6"
+checksum = "aa8b4c24edb0bb524edfb7f01ef02beeba24562db63e60545493c7b6835fba08"
 dependencies = [
  "dukupalembang-laravel",
  "laravel-rust",
@@ -1647,32 +1646,31 @@ dependencies = [
 
 [[package]]
 name = "jni"
-version = "0.22.4"
+version = "0.22.5"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "5efd9a482cf3a427f00d6b35f14332adc7902ce91efb778580e180ff90fa3498"
+checksum = "4248e6ad2d64f22d2571c2797765524dd5b54edb4fa77179bdee2130d85baf34"
 dependencies = [
+ "android_system_properties",
  "cfg-if",
- "combine",
  "jni-macros",
  "jni-sys",
  "log",
  "simd_cesu8",
  "thiserror",
- "walkdir",
- "windows-link 0.2.1",
+ "windows-link 0.100.0",
 ]
 
 [[package]]
 name = "jni-macros"
-version = "0.22.4"
+version = "0.22.5"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "a00109accc170f0bdb141fed3e393c565b6f5e072365c3bd58f5b062591560a3"
+checksum = "672258ce91341391d5c8d2cea722d54890592df5f63c388d8316d01814fb38f9"
 dependencies = [
  "proc-macro2",
  "quote",
  "rustc_version",
  "simd_cesu8",
- "syn 2.0.119",
+ "syn 3.0.10",
 ]
 
 [[package]]
@@ -2316,7 +2314,7 @@ checksum = "20870f649af7073d53e38067b2a84312175d56ea15217e1b15bc83506ec50afb"
 
 [[package]]
 name = "lecibangkok-laravel"
-version = "0.1.2"
+version = "0.1.8"
 dependencies = [
  "dukupalembang-laravel",
  "jambubiji-laravel",
@@ -2421,9 +2419,9 @@ dependencies = [
 
 [[package]]
 name = "manggagedong-laravel"
-version = "0.1.2"
+version = "0.1.8"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "c0fc2656137f3872a1e81cb4fdc6a0e1b211a6f8b08fbbcbad378d5757b86308"
+checksum = "b71539ad0f09a6019ccfdcadd25eb04480e8b58d6b5c061b7074adb22a8459e3"
 dependencies = [
  "jambubiji-laravel",
  "laravel-rust",
@@ -2436,9 +2434,9 @@ dependencies = [
 
 [[package]]
 name = "markisaungu-laravel"
-version = "0.1.1"
+version = "0.1.8"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "b76308a6bee694fe5fede56cfc83b493c607b5d34adcf6908ba5df47b993cc7d"
+checksum = "31031270e1fe0f172878a8a62179ebc41848f8d518d3da1c6c5d3c2e41c702de"
 dependencies = [
  "dukupalembang-laravel",
  "laravel-rust",
@@ -2623,9 +2621,9 @@ dependencies = [
 
 [[package]]
 name = "nanasmadu-laravel"
-version = "0.1.2"
+version = "0.1.8"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "6e9eabc4586c6234823bfa3e556c5155d5bd74d2f7dac2f0a440d361bd1a8ce6"
+checksum = "49974156afc5a942600fae7a2943548c0ee2361e9a2d773f1400de4cccdc5f46"
 dependencies = [
  "dukupalembang-laravel",
  "laravel-rust",
@@ -2636,9 +2634,9 @@ dependencies = [
 
 [[package]]
 name = "nanasmuda-laravel"
-version = "0.1.3"
+version = "0.1.8"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "e651abb39294af90a10b07c20a91abc4d9d212932efcd63daf2364bfe1b7a168"
+checksum = "a29c4f5976a96e0a20ba0e34315fd4d5dc78c7ad13e803d429a5d13e9abbd5e5"
 dependencies = [
  "laravel-rust",
  "serde",
@@ -2799,9 +2797,9 @@ checksum = "f120c8d5021b34abd2f2ffd7ee96687cbcd6c54a3e68d86b6169f4a5cd480ffe"
 
 [[package]]
 name = "pisangambon-laravel"
-version = "0.1.2"
+version = "0.1.8"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "04e82127f91f407a14a1c24af3e37d77626fef46bbeba4d92b4fbd54c0e1b657"
+checksum = "d15a9bbb465e60df301258af5454bf4bcd7d3cb2f5cdbeada2f037da47af9b88"
 dependencies = [
  "laravel-rust",
  "nanasmadu-laravel",
@@ -3223,22 +3221,13 @@ checksum = "9774ba4a74de5f7b1c1451ed6cd5285a32eddb5cccb8cc655a4e50009e06477f"
 
 [[package]]
 name = "salakbali-laravel"
-version = "0.1.1"
+version = "0.1.8"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "682228544dab3371b81b4b57b5510d3500b868339ce9749560fb5253ff9fca8d"
+checksum = "a1b172427ac8aed7937134275230a3163433634ec7df7d9d8c465f8faf115e73"
 dependencies = [
  "laravel-rust",
  "serde",
  "thiserror",
-]
-
-[[package]]
-name = "same-file"
-version = "1.0.6"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "93fc1dc3aaa9bfed95e02e6eadabb4baf7e3078b0bd1b4d7b6b0b68378900502"
-dependencies = [
- "winapi-util",
 ]
 
 [[package]]
@@ -3249,9 +3238,9 @@ checksum = "ece8e78b2f38ec51c51f5d475df0a7187ba5111b2a28bdc761ee05b075d40a71"
 
 [[package]]
 name = "sawomatang-laravel"
-version = "0.1.1"
+version = "0.1.8"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "1b7378846b267cc50dce089c2268843e1507b9fff6808fd2195fedb72ae97b21"
+checksum = "28f98e9e7c4d69fdc1db2ff82f0e14604b18ac21961ce259e5174ccf7c708d4e"
 dependencies = [
  "laravel-rust",
  "serde",
@@ -4133,16 +4122,6 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "0b928f33d975fc6ad9f86c8f283853ad26bdd5b10b7f1542aa2fa15e2289105a"
 
 [[package]]
-name = "walkdir"
-version = "2.5.1"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "b42e295b7452c4604982280d8586001fcad9b8b201cac67bca9771e7a7475403"
-dependencies = [
- "same-file",
- "winapi-util",
-]
-
-[[package]]
 name = "want"
 version = "0.3.2"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -4320,15 +4299,6 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "ac3b87c63620426dd9b991e5ce0329eff545bccbbb34f3be09ff6fb6ab51b7b6"
 
 [[package]]
-name = "winapi-util"
-version = "0.1.11"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "c2a7b1c03c876122aa43f3020e6c3c3ee5c05081c9a00739faf7503aeba10d22"
-dependencies = [
- "windows-sys 0.61.2",
-]
-
-[[package]]
 name = "winapi-x86_64-pc-windows-gnu"
 version = "0.4.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -4339,6 +4309,12 @@ name = "windows-link"
 version = "0.2.1"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "f0805222e57f7521d6a62e36fa9163bc891acd422f971defe97d64e70d0a4fe5"
+
+[[package]]
+name = "windows-link"
+version = "0.100.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "9b39de7c7fe78858b0144c50c3fc000bab3be17d5e9b85b1053871693c7f7415"
 
 [[package]]
 name = "windows-link"
